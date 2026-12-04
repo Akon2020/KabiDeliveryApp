@@ -1,20 +1,28 @@
+import { colors, palette } from '@kabi/core';
+
+/**
+ * Thème de l'application mobile, dérivé des jetons de marque partagés (@kabi/core).
+ * Les noms de clés historiques sont conservés pour éviter toute régression dans les écrans.
+ */
 export const theme = {
-  primary: "#0A8F7B",
-  primaryLight: "#E6F5F2",
-  primaryDark: "#076B5C",
-  accent: "#FF7A1A",
-  accentLight: "#FFF0E6",
-  bg: "#F7FAF9",
-  surface: "#FFFFFF",
-  text: "#0B1728",
-  textSecondary: "#6B7A8D",
-  textLight: "#9BA8B7",
-  success: "#22C55E",
-  successLight: "#DCFCE7",
-  error: "#DC2626",
-  errorLight: "#FEE2E2",
-  border: "#E8EEF2",
-  divider: "#F1F5F8",
+  brandTeal: colors.brandTeal,
+  brandNavy: colors.brandNavy,
+  primary: colors.primary,
+  primaryLight: colors.primarySoft,
+  primaryDark: palette.teal900,
+  accent: colors.secondary,
+  accentLight: colors.secondarySoft,
+  bg: colors.background,
+  surface: colors.surface,
+  text: colors.text,
+  textSecondary: colors.textSecondary,
+  textLight: palette.gray400,
+  success: colors.success,
+  successLight: colors.successSoft,
+  error: colors.danger,
+  errorLight: colors.dangerSoft,
+  border: colors.border,
+  divider: colors.surfaceMuted,
 } as const;
 
 export const Colors = {
@@ -27,11 +35,11 @@ export const Colors = {
     icon: theme.textSecondary,
   },
   dark: {
-    text: '#F1F5F8',
-    background: '#0B1728',
-    tint: theme.primary,
-    tabIconDefault: '#6B7A8D',
-    tabIconSelected: theme.primary,
-    icon: '#9BA8B7',
+    text: palette.gray100,
+    background: palette.navy900,
+    tint: palette.teal300,
+    tabIconDefault: palette.gray500,
+    tabIconSelected: palette.teal300,
+    icon: palette.gray400,
   },
 } as const;

@@ -75,7 +75,7 @@ export default function SplashScreen() {
         ]}
       >
         <Image
-          source={require("@/assets/images/logo.png")}
+          source={require("@/assets/images/logo-on-teal.png")}
           style={styles.logoImage}
         />
       </Animated.View>
@@ -89,7 +89,7 @@ export default function SplashScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.primary,
+    backgroundColor: theme.brandTeal,
     alignItems: "center",
     justifyContent: "center",
   },
