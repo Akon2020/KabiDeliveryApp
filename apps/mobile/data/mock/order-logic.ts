@@ -44,8 +44,9 @@ export function activePartnerOrders(order: Order): PartnerOrder[] {
 }
 
 /**
- * Proposition à valider : en cas de refus partiel, les articles du partenaire
- * qui refuse sont retirés et les montants recalculés.
+ * Décision du 2026-12-05 : un partenaire accepte ou refuse sa part en entier,
+ * jamais article par article. Dans un panier multi-vendeurs, si un partenaire
+ * refuse, sa part est retirée et les montants sont recalculés (proposition à valider).
  */
 export function recomputeTotals(order: Order): void {
   if (order.kind === 'parcel') return;

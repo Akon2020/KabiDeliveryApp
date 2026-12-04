@@ -152,7 +152,7 @@ describe('commande multi-vendeurs', () => {
     expect((await layer.services.orders.listMine()).count).toBe(2);
   });
 
-  it('recalcule le montant après un refus partiel', async () => {
+  it("recalcule le montant après le refus d'un des commerces", async () => {
     await loginAs(DEMO_ACCOUNTS.clientKinshasa);
     const order = await layer.services.orders.create({
       lines: [

@@ -21,16 +21,21 @@ Registre des décisions produit et techniques. Une décision validée ne change 
 | 2026-12-04 | Identité | Couleurs et icônes tirées des deux logos officiels. |
 | 2026-12-04 | Conditions | Le "Code d'utilisation" est le document des Conditions de partenariat. Champs vides affichés "À compléter". |
 | 2026-12-04 | Epic 1 | Les règles serveur (profils, authentification, KYC) viennent de Destin. |
+| 2026-12-05 | Acceptation | Un partenaire accepte ou refuse sa part de commande en entier. Pas d'acceptation article par article. |
+| 2026-12-05 | Transport web | Les courses (moto, taxi, tricycle, bus) se commandent aussi sur le site web. |
+| 2026-12-05 | Langues | Français seul au lancement. Anglais, lingala et kiswahili affichés "Bientôt disponible". |
+| 2026-12-05 | Thème | Thème clair, sombre ou système, sur mobile et sur le web. |
+| 2026-12-05 | Police | Poppins. |
+| 2026-12-05 | Historique et exports | Journal d'activité daté à la seconde (heure de Kinshasa), export PDF de l'activité, reçu et facture exportables en PDF pour chaque opération, relevés mensuels PDF pour les partenaires. |
 
 ## Points ouverts
 
 | Sujet | Proposition appliquée par défaut | Qui tranche |
 | --- | --- | --- |
-| Refus partiel d'un panier multi-vendeurs | Articles du commerce retirés, montant recalculé, remboursement si tout est refusé | Porteur du projet |
+| Refus d'un des commerces d'un panier multi-vendeurs | Part du commerce retirée, montant recalculé, remboursement de la différence, ou de tout si tous refusent | Porteur du projet |
 | Collecte multi-vendeurs | Un coursier, une livraison à plusieurs arrêts | Porteur du projet |
 | Frais de livraison réels | Valeurs de démonstration (2 000 FC, 1 500 FC au-delà de 15 000 FC, 1 000 FC par arrêt supplémentaire) | Porteur du projet, puis Destin |
-| Commande de transport sur le web | Mobile uniquement | Porteur du projet |
-| Langue anglaise dans l'application mobile | Français seul | Porteur du projet |
 | Champs vides des Conditions (délais, préavis, contacts, exploitant) | Affichés "À compléter" | Conseiller juridique |
+| Génération des PDF (reçus, factures, relevés, exports) | Générés sur l'appareil à partir des données simulées, en attendant un service serveur | Destin |
+| Mentions légales des reçus et factures (RCCM, siège, taxes) | Affichées "À compléter" | Porteur du projet |
 | Sessions, OTP, vérification KYC côté serveur | Contrats proposés dans `api-hypotheses.md` | Destin |
-| Police de caractères | Poppins | Porteur du projet |
