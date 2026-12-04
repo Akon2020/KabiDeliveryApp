@@ -7,8 +7,12 @@ on:
     branches: [develop, main]
 
 jobs:
-  checks:
+  mobile:
+    name: Application mobile
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
     steps:
       - uses: actions/checkout@v4
 
@@ -16,6 +20,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
 
       - name: Installation
         run: npm ci
@@ -33,5 +38,6 @@ jobs:
         run: npm test
 
       - name: Expo doctor
-        working-directory: apps/mobile
         run: npx expo-doctor
+
+  # Le job de l'application web (apps/web) sera ajouté avec sa création, en phase 4.
