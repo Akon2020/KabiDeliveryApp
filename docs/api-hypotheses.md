@@ -1,8 +1,8 @@
 # Hypothèses d'API pour le backend Django
 
-Document destiné à Destin. **Tout ce qui suit est une proposition** : aucun endpoint n'existe encore. Les applications fonctionnent sur des données simulées qui respectent ces contrats. Si l'API retenue diffère, seul l'adaptateur `packages/data/src/api` sera ajusté.
+Document destiné à Destin. **Tout ce qui suit est une proposition** : aucun endpoint n'existe encore. Les applications fonctionnent sur des données simulées qui respectent ces contrats. Si l'API retenue diffère, seul l'adaptateur `data/api` de chaque application sera ajusté.
 
-Référence des types : `packages/core/src/types`. Référence des contrats : `packages/data/src/contracts/index.ts`.
+Référence des types : `apps/mobile/domain/types`. Référence des contrats : `apps/mobile/data/contracts/index.ts`. L'application web suivra les mêmes contrats.
 
 ## Conventions
 
@@ -67,7 +67,7 @@ Une commande (`Order`) regroupe une part par commerce (`PartnerOrder`) et au plu
 | `confirmPickup(id)` | `POST /deliveries/{id}/pickup` |
 | `completeDelivery(id, { pin, proofPhotoUrl })` | `POST /deliveries/{id}/complete` (multipart pour la photo) |
 
-Statuts et transitions : `packages/core/src/status/index.ts`.
+Statuts et transitions : `apps/mobile/domain/status/index.ts`.
 
 ### PaymentsService
 
