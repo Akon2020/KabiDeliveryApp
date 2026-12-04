@@ -1,7 +1,7 @@
-import { colors, palette } from '@kabi/core';
+import { colors, palette } from '@/domain/brand/tokens';
 
 /**
- * Thème de l'application mobile, dérivé des jetons de marque partagés (@kabi/core).
+ * Thème de l'application mobile, dérivé des jetons de marque (domain/brand/tokens.ts).
  * Les noms de clés historiques sont conservés pour éviter toute régression dans les écrans.
  */
 export const theme = {
