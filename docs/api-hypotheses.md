@@ -88,6 +88,13 @@ Statuts et transitions : `apps/mobile/domain/status/index.ts`.
 | `listMine()` | `GET /notifications` |
 | `markRead(id)`, `markAllRead()` | `POST /notifications/{id}/read`, `POST /notifications/read-all` |
 
+### PartnerSpaceService (conditions)
+
+| Méthode | Proposition |
+| --- | --- |
+| `acceptTerms(channel)` | `POST /partners/me/terms-acceptances` avec `{ channel }` (`mobile` ou `web`). Le serveur enregistre l'acceptation des versions en vigueur (conditions communes et conditions de chaque activité du partenaire) avec la date et le canal. |
+| Version due ou non | Calculée côté frontend par `termsNeedAcceptance(acceptances, versions)`. Le serveur pourra exposer un champ `terms_acceptance_required` sur `GET /partners/me`. |
+
 ## Domaines à spécifier ensemble (Epic 1 et suivants)
 
 - Inscription partenaire : création du dossier, activités, justificatifs KYC, récapitulatif financier, acceptation des conditions (version et date), soumission, décision de l'administration.

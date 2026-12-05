@@ -39,3 +39,6 @@ Registre des décisions produit et techniques. Une décision validée ne change 
 | Génération des PDF (reçus, factures, relevés, exports) | Générés sur l'appareil à partir des données simulées, en attendant un service serveur | Destin |
 | Mentions légales des reçus et factures (RCCM, siège, taxes) | Affichées "À compléter" | Porteur du projet |
 | Sessions, OTP, vérification KYC côté serveur | Contrats proposés dans `api-hypotheses.md` | Destin |
+| Ré-acceptation des conditions (B.6) | Bandeau dans l'espace partenaire. Une acceptation est due si aucune n'existe ou si une version publiée est plus récente que la dernière acceptation (`termsNeedAcceptance`, identique dans les deux applications) | Porteur du projet |
+| Organisation du site web | Une application Next.js : site public, espace client (`/compte`), espace Partenaire (`/partenaire`), administration (`/admin`), une garde par espace. Clients et partenaires par téléphone et OTP, équipe par e-mail et mot de passe | Porteur du projet |
+| Panier du site web | Conservé dans le navigateur (`localStorage`, clé `kabi_cart_v1`, comme sur le mobile), envoyé seulement à la commande | Porteur du projet, puis Destin |
