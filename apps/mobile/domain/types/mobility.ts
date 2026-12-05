@@ -1,7 +1,7 @@
 import type { AddressSnapshot, Coordinates, Id, IsoDateTime, Money, StatusEvent } from './common';
 import type { PaymentMethod, PaymentStatus } from './payment';
 
-export type RideVehicleKind = 'car' | 'moto' | 'tricycle';
+export type RideVehicleKind = 'car' | 'moto' | 'tricycle' | 'minibus';
 
 export type RideStatus =
   | 'requested'
@@ -50,8 +50,11 @@ export type BookingStatus = 'requested' | 'confirmed' | 'completed' | 'cancelled
 export interface Booking {
   id: Id;
   clientId: Id;
+  clientName: string;
   partnerId: Id;
+  partnerName: string;
   serviceOfferingId: Id;
+  serviceName: string;
   startsAt: IsoDateTime;
   address?: AddressSnapshot;
   status: BookingStatus;
@@ -65,7 +68,9 @@ export type QuoteStatus = 'requested' | 'answered' | 'accepted' | 'declined' | '
 export interface QuoteRequest {
   id: Id;
   clientId: Id;
+  clientName: string;
   partnerId: Id;
+  partnerName: string;
   serviceOfferingId?: Id;
   description: string;
   status: QuoteStatus;

@@ -1,13 +1,18 @@
 import type { Tone } from '../brand/tokens';
 import type {
   BookingStatus,
+  ComplaintStatus,
   DeliveryStatus,
+  KycDocumentStatus,
   OrderStatus,
   PartnerOrderStatus,
   PartnerStatus,
+  PaymentMethod,
   PaymentStatus,
   ProductStatus,
+  RefundStatus,
   RideStatus,
+  RideVehicleKind,
 } from '../types';
 
 export interface StatusMeta {
@@ -152,3 +157,37 @@ export const ACTIVE_ORDER_STATUSES: OrderStatus[] = [
   'pickup_ready',
   'in_transit',
 ];
+
+export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  mpesa: 'M-Pesa',
+  airtel: 'Airtel Money',
+  orange: 'Orange Money',
+  cash: 'Espèces',
+};
+
+export const VEHICLE_KIND_LABELS: Record<RideVehicleKind, { label: string; capacity: string }> = {
+  moto: { label: 'Moto', capacity: '1 passager' },
+  car: { label: 'Taxi', capacity: '4 places' },
+  tricycle: { label: 'Tricycle', capacity: '2 passagers et bagages' },
+  minibus: { label: 'Minibus', capacity: 'Véhicule entier' },
+};
+
+export const COMPLAINT_STATUS: StatusMap<ComplaintStatus> = {
+  open: { label: 'Ouverte', tone: 'warning' },
+  in_progress: { label: 'En traitement', tone: 'info' },
+  resolved: { label: 'Résolue', tone: 'success' },
+  rejected: { label: 'Classée', tone: 'neutral' },
+};
+
+export const REFUND_STATUS: StatusMap<RefundStatus> = {
+  requested: { label: 'À traiter', tone: 'warning' },
+  approved: { label: 'Remboursé', tone: 'success' },
+  declined: { label: 'Refusé', tone: 'danger' },
+};
+
+export const KYC_DOCUMENT_STATUS: StatusMap<KycDocumentStatus> = {
+  pending: { label: 'À vérifier', tone: 'warning' },
+  accepted: { label: 'Validé', tone: 'success' },
+  rejected: { label: 'À remplacer', tone: 'danger' },
+  expired: { label: 'Expiré', tone: 'danger' },
+};

@@ -8,6 +8,7 @@ import {
   partnerStartPreparation,
 } from './order-actions';
 import { lastEventAt } from './order-logic';
+import { collectPlatformActions } from './platform-simulator';
 import type { MockRuntime } from './runtime';
 
 /**
@@ -42,7 +43,8 @@ export class Simulator {
     if (this.running || !this.rt.config.simulator.enabled) return 0;
     this.running = true;
     try {
-      const due = collectDueActions(this.rt.store.read() as MockDb, this.rt);
+      const db = this.rt.store.read() as MockDb;
+      const due = [...collectDueActions(db, this.rt), ...collectPlatformActions(db, this.rt)];
       if (due.length === 0) return 0;
       let applied = 0;
       await this.rt.store.mutate((db) => {
@@ -100,7 +102,16 @@ export function collectDueActions(db: MockDb, rt: MockRuntime): DueAction[] {
     if (delivery.courierPartnerId && delivery.courierPartnerId === sessionPartnerId) continue;
     const since = lastEventAt(delivery.history, delivery.status);
 
-    if (delivery.status === 'pending' && elapsed(since, delays.courierAssignMs)) {
+    // Le coursier connecté a le temps de répondre avant qu'un autre prenne la mission.
+    const sessionIsCourier = db.partners.some(
+      (p) =>
+        p.id === sessionPartnerId &&
+        p.isAvailable &&
+        p.cityId === order.cityId &&
+        p.activities.some((a) => a.type === 'courier'),
+    );
+    const assignMs = delays.courierAssignMs * (sessionIsCourier ? 15 : 1);
+    if (delivery.status === 'pending' && elapsed(since, assignMs)) {
       const courier = db.partners.find(
         (p) =>
           p.cityId === order.cityId &&

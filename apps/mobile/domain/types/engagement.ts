@@ -31,6 +31,10 @@ export interface Review {
   transaction: { kind: 'order' | 'ride' | 'booking'; id: Id };
   rating: 1 | 2 | 3 | 4 | 5;
   comment?: string;
+  tags?: string[];
+  reply?: string;
+  /** Masqué par la modération. */
+  isHidden?: boolean;
   createdAt: IsoDateTime;
 }
 
@@ -38,6 +42,8 @@ export interface Conversation {
   id: Id;
   kind: 'client_merchant' | 'client_courier' | 'client_driver' | 'support';
   participantIds: Id[];
+  title: string;
+  subtitle?: string;
   context?: { kind: 'order' | 'ride' | 'booking'; id: Id };
   lastMessageAt?: IsoDateTime;
 }
@@ -77,11 +83,14 @@ export interface Complaint {
   assignedToId?: Id;
   createdAt: IsoDateTime;
   resolvedAt?: IsoDateTime;
+  authorName: string;
+  resolution?: string;
 }
 
 export interface AuditLog {
   id: Id;
   actorId: Id;
+  actorName: string;
   action: string;
   target: { kind: string; id: Id };
   details?: Record<string, string | number | boolean>;

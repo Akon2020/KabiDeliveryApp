@@ -1,15 +1,32 @@
 import type {
+  AccountEvent,
   AppNotification,
+  AuditLog,
+  Booking,
+  Campaign,
+  Complaint,
+  Conversation,
   KycDocument,
   Order,
   Partner,
   Payment,
+  Payout,
+  PlatformSettings,
   Product,
+  Promotion,
+  QuoteRequest,
+  Refund,
+  Review,
+  Ride,
+  SavedAddress,
+  ServiceOffering,
   Storefront,
   TermsAcceptance,
   TermsVersion,
   User,
   Vehicle,
+  Wallet,
+  Message,
 } from '@/domain';
 import type { KeyValueStorage } from '../storage';
 
@@ -32,12 +49,30 @@ export interface MockDb {
   termsAcceptances: TermsAcceptance[];
   kycDocuments: KycDocument[];
   vehicles: Vehicle[];
+  rides: Ride[];
+  offerings: ServiceOffering[];
+  bookings: Booking[];
+  quotes: QuoteRequest[];
+  reviews: Review[];
+  conversations: Conversation[];
+  messages: Message[];
+  complaints: Complaint[];
+  auditLogs: AuditLog[];
+  promotions: Promotion[];
+  addresses: SavedAddress[];
+  wallets: Wallet[];
+  favorites: { userId: string; partnerId: string }[];
+  accountEvents: AccountEvent[];
+  campaigns: Campaign[];
+  refunds: Refund[];
+  payouts: Payout[];
+  settings: PlatformSettings;
   /** Réponses déjà rendues par clé d'idempotence. */
   idempotency: Record<string, { kind: string; id: string }>;
 }
 
 /** Incrémenter à chaque changement de structure : le jeu de données est alors rechargé. */
-export const MOCK_SCHEMA_VERSION = 1;
+export const MOCK_SCHEMA_VERSION = 2;
 export const STORAGE_KEY = `kabi_mock_v${MOCK_SCHEMA_VERSION}_db`;
 
 type Listener = (db: MockDb) => void;

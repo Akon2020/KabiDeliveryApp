@@ -7,3 +7,4 @@ export * from './payment';
 export * from './mobility';
 export * from './engagement';
 export * from './geo';
+export * from './platform';

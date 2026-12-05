@@ -3,14 +3,19 @@ import type { Services } from './contracts';
 import { AppError } from './errors';
 import { MockStore, type MockDb } from './mock/db';
 import { buildSeed } from './mock/seed';
+import { createMockAccountService } from './mock/services/account';
+import { createMockAdminService } from './mock/services/admin';
 import { createMockAuthService } from './mock/services/auth';
 import { createMockCatalogService } from './mock/services/catalog';
+import { createMockEngagementService } from './mock/services/engagement';
+import { createMockBookingsService, createMockRidesService } from './mock/services/mobility';
 import { createMockOrdersService } from './mock/services/orders';
 import {
   createMockNotificationsService,
   createMockPartnersService,
   createMockPaymentsService,
 } from './mock/services/others';
+import { createMockPartnerSpaceService } from './mock/services/partner-space';
 import { Simulator } from './mock/simulator';
 import type { MockRuntime } from './mock/runtime';
 import type { KeyValueStorage } from './storage';
@@ -71,6 +76,12 @@ export async function createDataLayer(options: CreateDataLayerOptions): Promise<
       payments: createMockPaymentsService(rt),
       partners: createMockPartnersService(rt),
       notifications: createMockNotificationsService(rt),
+      account: createMockAccountService(rt),
+      rides: createMockRidesService(rt),
+      bookings: createMockBookingsService(rt),
+      engagement: createMockEngagementService(rt),
+      partnerSpace: createMockPartnerSpaceService(rt),
+      admin: createMockAdminService(rt),
     },
     mock: {
       store,

@@ -106,8 +106,13 @@ export const ADMIN_ROLE_PERMISSIONS: Record<AdminRole, Permission[]> = {
   ],
 };
 
-export function permissionsOf(user: Pick<User, 'role' | 'adminRoles'>): Set<Permission> {
-  if (user.role === 'client') return new Set(CLIENT_PERMISSIONS);
+type PermissionSubject = Pick<User, 'role' | 'adminRoles'> & { partnerId?: string };
+
+export function permissionsOf(user: PermissionSubject): Set<Permission> {
+  // Un client peut ajouter une activité de partenaire depuis son profil.
+  if (user.role === 'client') {
+    return new Set([...CLIENT_PERMISSIONS, ...(user.partnerId ? PARTNER_PERMISSIONS : [])]);
+  }
   if (user.role === 'partner') return new Set(PARTNER_PERMISSIONS);
   const set = new Set<Permission>();
   for (const role of user.adminRoles ?? []) {
@@ -116,10 +121,7 @@ export function permissionsOf(user: Pick<User, 'role' | 'adminRoles'>): Set<Perm
   return set;
 }
 
-export function can(
-  user: Pick<User, 'role' | 'adminRoles'> | null | undefined,
-  permission: Permission,
-): boolean {
+export function can(user: PermissionSubject | null | undefined, permission: Permission): boolean {
   if (!user) return false;
   return permissionsOf(user).has(permission);
 }

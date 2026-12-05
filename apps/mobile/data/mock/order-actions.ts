@@ -57,7 +57,7 @@ export function notify(
   db.notifications.unshift({ id: newId('ntf', rt), userId, createdAt: nowIso(rt), ...input });
 }
 
-const partnerUserId = (db: MockDb, partnerId: string | undefined) =>
+export const partnerUserId = (db: MockDb, partnerId: string | undefined) =>
   db.partners.find((p) => p.id === partnerId)?.userId;
 
 function movePartnerOrder(

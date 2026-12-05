@@ -13,6 +13,10 @@ export interface SimulatorDelays {
   pickupMs: number;
   /** Durée du trajet de livraison simulé. */
   deliveryMs: number;
+  /** Délai entre deux étapes d'une course simulée. */
+  rideStepMs: number;
+  /** Délai d'examen simulé d'un dossier partenaire. */
+  reviewMs: number;
 }
 
 export interface DataConfig {
@@ -27,6 +31,10 @@ export interface DataConfig {
     actAsPartners: boolean;
     /** Les coursiers simulés prennent en charge les livraisons. */
     actAsCouriers: boolean;
+    /** Des clients simulés envoient des demandes au partenaire connecté. */
+    actAsClients: boolean;
+    /** Les dossiers envoyés depuis cet appareil sont validés par une administration simulée. */
+    actAsAdmin: boolean;
     delays: SimulatorDelays;
   };
   api: {
@@ -42,6 +50,8 @@ export const DEMO_DELAYS: SimulatorDelays = {
   courierAssignMs: 6_000,
   pickupMs: 10_000,
   deliveryMs: 15_000,
+  rideStepMs: 8_000,
+  reviewMs: 25_000,
 };
 
 export const DEFAULT_CONFIG: DataConfig = {
@@ -52,6 +62,8 @@ export const DEFAULT_CONFIG: DataConfig = {
     enabled: true,
     actAsPartners: true,
     actAsCouriers: true,
+    actAsClients: false,
+    actAsAdmin: false,
     delays: DEMO_DELAYS,
   },
   api: { baseUrl: '' },

@@ -18,6 +18,7 @@ import {
   type Vehicle,
 } from '@/domain';
 import { MOCK_SCHEMA_VERSION, type MockDb } from '../db';
+import { seedPlatform } from './platform';
 import { SEED_PARTNERS, SEED_PRODUCTS } from './catalog';
 
 /** Code OTP unique des comptes de démonstration. */
@@ -240,16 +241,18 @@ export function buildSeed(now: number = Date.now()): MockDb {
 
   const { orders, payments } = seedOrders(now, products, partnerCity);
 
+  const platform = seedPlatform(now, { users, partners, products, orders });
+
   return {
     schemaVersion: MOCK_SCHEMA_VERSION,
     seededAt: iso(now),
     sessionUserId: null,
-    users,
+    users: [...users, ...platform.clients],
     partners,
     storefronts,
     products,
-    orders,
-    payments,
+    orders: [...orders, ...platform.orders],
+    payments: [...payments, ...platform.payments],
     notifications: [
       {
         id: 'ntf_welcome_kin',
@@ -264,6 +267,7 @@ export function buildSeed(now: number = Date.now()): MockDb {
     termsAcceptances,
     kycDocuments,
     vehicles,
+    ...platform.collections,
     idempotency: {},
   };
 }

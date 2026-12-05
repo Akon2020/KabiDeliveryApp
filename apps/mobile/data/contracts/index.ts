@@ -19,6 +19,16 @@ import type {
   Storefront,
   Delivery,
 } from '@/domain';
+import type {
+  AccountService,
+  AdminService,
+  BookingsService,
+  EngagementService,
+  PartnerSpaceService,
+  RidesService,
+} from './platform';
+
+export * from './platform';
 
 /**
  * Contrats de services. Les implémentations mock et API respectent ces signatures.
@@ -206,4 +216,10 @@ export interface Services {
   payments: PaymentsService;
   partners: PartnersService;
   notifications: NotificationsService;
+  account: AccountService;
+  rides: RidesService;
+  bookings: BookingsService;
+  engagement: EngagementService;
+  partnerSpace: PartnerSpaceService;
+  admin: AdminService;
 }
