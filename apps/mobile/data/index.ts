@@ -1,4 +1,4 @@
-import { resolveConfig, type DataConfig } from './config';
+import { resolveConfig, type DataConfig, type DataConfigInput } from './config';
 import type { Services } from './contracts';
 import { AppError } from './errors';
 import { MockStore, type MockDb } from './mock/db';
@@ -46,7 +46,7 @@ export interface DataLayer {
 
 export interface CreateDataLayerOptions {
   storage: KeyValueStorage;
-  config?: Partial<DataConfig>;
+  config?: DataConfigInput;
   now?: () => number;
   random?: () => number;
 }

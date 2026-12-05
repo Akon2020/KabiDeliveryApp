@@ -69,7 +69,12 @@ export const DEFAULT_CONFIG: DataConfig = {
   api: { baseUrl: '' },
 };
 
-export function resolveConfig(partial: Partial<DataConfig> = {}): DataConfig {
+/** Réglages partiels : seuls les champs fournis remplacent les valeurs par défaut. */
+export type DataConfigInput = Partial<Omit<DataConfig, 'simulator'>> & {
+  simulator?: Partial<DataConfig['simulator']>;
+};
+
+export function resolveConfig(partial: DataConfigInput = {}): DataConfig {
   return {
     ...DEFAULT_CONFIG,
     ...partial,

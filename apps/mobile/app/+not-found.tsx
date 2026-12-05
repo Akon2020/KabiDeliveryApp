@@ -1,41 +1,18 @@
-import { Link, Stack } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
-import { theme } from "@/constants/theme";
+import { CircleAlert } from 'lucide-react-native';
+import React from 'react';
+import { Hero, Screen } from '@/components/ui';
+import { openSpace } from '@/lib/app';
 
 export default function NotFoundScreen() {
   return (
-    <>
-      <Stack.Screen options={{ title: "Page introuvable" }} />
-      <View style={styles.container}>
-        <Text style={styles.title}>Cette page n&apos;existe pas</Text>
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Retour à l&apos;accueil</Text>
-        </Link>
-      </View>
-    </>
+    <Screen title="Page introuvable">
+      <Hero
+        icon={CircleAlert}
+        tone="warning"
+        title="Cette page n'existe pas"
+        action="Retour à l'accueil"
+        onAction={() => openSpace('/')}
+      />
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 20,
-    backgroundColor: theme.bg,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: "bold" as const,
-    color: theme.text,
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: theme.primary,
-    fontWeight: "600" as const,
-  },
-});

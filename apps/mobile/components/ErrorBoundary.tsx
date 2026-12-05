@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { AlertTriangle, RotateCcw } from 'lucide-react-native';
-import { theme } from '@/constants/theme';
+import { lightTheme as theme } from '@/lib/theme';
 
 interface Props {
   children: React.ReactNode;
@@ -34,7 +34,7 @@ export default class ErrorBoundary extends React.Component<Props, State> {
       <View style={styles.container}>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.iconWrap}>
-            <AlertTriangle size={48} color={theme.error} strokeWidth={2} />
+            <AlertTriangle size={48} color={theme.danger} strokeWidth={2} />
           </View>
           <Text style={styles.title}>Oups, une erreur est survenue</Text>
           <Text style={styles.subtitle}>
@@ -45,11 +45,7 @@ export default class ErrorBoundary extends React.Component<Props, State> {
               {this.state.error.message}
             </Text>
           )}
-          <TouchableOpacity
-            style={styles.button}
-            onPress={this.handleReset}
-            activeOpacity={0.85}
-          >
+          <TouchableOpacity style={styles.button} onPress={this.handleReset} activeOpacity={0.85}>
             <RotateCcw size={18} color="#FFF" strokeWidth={2} />
             <Text style={styles.buttonText}>Réessayer</Text>
           </TouchableOpacity>
@@ -74,7 +70,7 @@ const styles = StyleSheet.create({
     width: 96,
     height: 96,
     borderRadius: 48,
-    backgroundColor: theme.errorLight,
+    backgroundColor: theme.tones.danger.bg,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 24,
@@ -95,8 +91,8 @@ const styles = StyleSheet.create({
   },
   errorDetail: {
     fontSize: 12,
-    color: theme.error,
-    backgroundColor: theme.errorLight,
+    color: theme.danger,
+    backgroundColor: theme.tones.danger.bg,
     padding: 12,
     borderRadius: 8,
     marginBottom: 24,

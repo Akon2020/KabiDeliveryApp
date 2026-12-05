@@ -1,7 +1,7 @@
 import { ACTIVITIES, money, type RideVehicleKind } from '@/domain';
 import type { MockDb } from './db';
 import { notify, notifyPartnersOfNewOrder } from './order-actions';
-import { generatePin, lastEventAt } from './order-logic';
+import { lastEventAt } from './order-logic';
 import {
   assignDriver,
   estimateFares,
@@ -11,6 +11,7 @@ import {
   VEHICLE_ACTIVITY,
 } from './ride-actions';
 import { newId, newReference, nowIso, type MockRuntime } from './runtime';
+import { DEMO_OTP } from './seed';
 import { buildDemoOrder, DEMO_CLIENTS } from './seed/platform';
 import { applyPartnerDecision } from './services/admin';
 
@@ -193,7 +194,7 @@ function nextDemand(db: MockDb, rt: MockRuntime, partnerId?: string): DueAction 
       products,
       quantity: 2,
       stage: isCourier ? 'ready' : 'pending',
-      pin: generatePin(rt),
+      pin: DEMO_OTP,
     });
     d.orders.unshift(order);
     if (isCourier) {

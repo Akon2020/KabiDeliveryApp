@@ -1,79 +1,106 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
-import React, { useEffect } from "react";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { AuthProvider } from "@/providers/AuthProvider";
-import { CartProvider } from "@/providers/CartProvider";
-import { OrdersProvider } from "@/providers/OrdersProvider";
-import { PaymentProvider } from "@/providers/PaymentProvider";
-import { LocationProvider } from "@/providers/LocationProvider";
-import { AddressesProvider } from "@/providers/AddressesProvider";
-import { NotificationsProvider } from "@/providers/NotificationsProvider";
-import { SettingsProvider } from "@/providers/SettingsProvider";
-import ErrorBoundary from "@/components/ErrorBoundary";
-import { theme } from "@/constants/theme";
+import {
+  Poppins_400Regular,
+  Poppins_500Medium,
+  Poppins_600SemiBold,
+  Poppins_700Bold,
+  useFonts,
+} from '@expo-google-fonts/poppins';
+import { Stack, usePathname } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import React, { useEffect, useRef, useState } from 'react';
+import { AppState, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import ErrorBoundary from '@/components/ErrorBoundary';
+import { LockScreen } from '@/components/LockScreen';
+import { Splash } from '@/components/Splash';
+import { ToastHost } from '@/components/ui';
+import { AppProvider, replace, useApp, useData } from '@/lib/app';
+import { notifyDevice } from '@/lib/device';
+import { useTheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-const queryClient = new QueryClient();
+/** Écrans accessibles sans compte. */
+const PUBLIC_ROUTES = ['/', '/onboarding', '/role-select', '/login', '/otp', '/register', '/terms'];
 
-function RootLayoutNav() {
+function SessionGuard() {
+  const { user } = useApp();
+  const path = usePathname();
+  const isPublic = PUBLIC_ROUTES.some((r) => path === r || (r !== '/' && path.startsWith(`${r}/`)));
+  useEffect(() => {
+    if (!user && !isPublic) replace('/login');
+  }, [user, isPublic]);
+  return null;
+}
+
+/** Relaie les nouvelles notifications sur l'appareil, selon les réglages. */
+function NotificationRelay() {
+  const { user, preferences } = useApp();
+  const { data } = useData(['notifications'], (s) => s.notifications.listMine(), !!user);
+  const last = useRef<{ userId: string; id?: string } | null>(null);
+  const newest = data?.results[0];
+  useEffect(() => {
+    if (!user || !data) return;
+    const isNew = last.current?.userId === user.id && newest && last.current.id !== newest.id;
+    last.current = { userId: user.id, id: newest?.id };
+    if (isNew && preferences.notifications.push) void notifyDevice(newest.title, newest.body);
+  }, [user, data, newest, preferences.notifications.push]);
+  return null;
+}
+
+function Root() {
+  const theme = useTheme();
+  const { user, preferences } = useApp();
+  const [locked, setLocked] = useState(preferences.biometricUnlock && !!user);
+  const leftAt = useRef<number | null>(null);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'background') leftAt.current = Date.now();
+      if (state !== 'active' || !leftAt.current) return;
+      const away = Date.now() - leftAt.current;
+      leftAt.current = null;
+      if (preferences.biometricUnlock && user && away >= preferences.lockAfterMinutes * 60_000) {
+        setLocked(true);
+      }
+    });
+    return () => subscription.remove();
+  }, [preferences.biometricUnlock, preferences.lockAfterMinutes, user]);
+
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
-      <Stack.Screen name="onboarding" />
-      <Stack.Screen name="role-select" />
-      <Stack.Screen name="login" options={{ animation: 'slide_from_right' }} />
-      <Stack.Screen name="register" options={{ animation: 'slide_from_right' }} />
-      <Stack.Screen name="otp" options={{ animation: 'slide_from_right' }} />
-      <Stack.Screen name="gps-permission" />
-      <Stack.Screen name="(client-tabs)" />
-      <Stack.Screen name="(driver-tabs)" />
-      <Stack.Screen name="addresses" options={{ headerShown: true, title: 'Mes adresses' }} />
-      <Stack.Screen name="edit-address" options={{ headerShown: true, title: 'Adresse' }} />
-      <Stack.Screen name="payment-methods" options={{ headerShown: true, title: 'Moyens de paiement' }} />
-      <Stack.Screen name="transactions" options={{ headerShown: true, title: 'Historique de paiement' }} />
-      <Stack.Screen name="settings" options={{ headerShown: true, title: 'Paramètres' }} />
-      <Stack.Screen name="help" options={{ headerShown: true, title: 'Aide & Support' }} />
-      <Stack.Screen name="edit-profile" options={{ headerShown: true, title: 'Mon profil' }} />
-      <Stack.Screen name="+not-found" options={{ headerShown: true, title: 'Page introuvable' }} />
-    </Stack>
+    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+      <StatusBar style={theme.dark ? 'light' : 'dark'} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.bg } }} />
+      <SessionGuard />
+      <NotificationRelay />
+      {locked && user ? <LockScreen onUnlock={() => setLocked(false)} /> : null}
+      <ToastHost />
+    </View>
   );
 }
 
 export default function RootLayout() {
-  useEffect(() => {
-    SplashScreen.hideAsync().catch(() => {});
-    const safety = setTimeout(() => {
-      SplashScreen.hideAsync().catch(() => {});
-    }, 1500);
-    return () => clearTimeout(safety);
-  }, []);
+  const [fontsLoaded, fontError] = useFonts({
+    Poppins_400Regular,
+    Poppins_500Medium,
+    Poppins_600SemiBold,
+    Poppins_700Bold,
+  });
+  const ready = fontsLoaded || !!fontError;
 
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync().catch(() => {});
+  }, [ready]);
+
+  if (!ready) return null;
   return (
     <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <GestureHandlerRootView style={{ flex: 1, backgroundColor: theme.bg }}>
-          <SettingsProvider>
-            <AuthProvider>
-              <LocationProvider>
-                <AddressesProvider>
-                  <NotificationsProvider>
-                    <CartProvider>
-                      <OrdersProvider>
-                        <PaymentProvider>
-                          <RootLayoutNav />
-                        </PaymentProvider>
-                      </OrdersProvider>
-                    </CartProvider>
-                  </NotificationsProvider>
-                </AddressesProvider>
-              </LocationProvider>
-            </AuthProvider>
-          </SettingsProvider>
-        </GestureHandlerRootView>
-      </QueryClientProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <AppProvider fallback={<Splash />}>
+          <Root />
+        </AppProvider>
+      </GestureHandlerRootView>
     </ErrorBoundary>
   );
 }
