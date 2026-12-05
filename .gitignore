@@ -15,7 +15,6 @@ coverage/
 .env*.local
 
 # Outils locaux
-.claude/
 .idea/
 .DS_Store
 *.log

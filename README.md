@@ -30,11 +30,21 @@ npm run format:check
 
 ## Données de démonstration
 
-Les applications fonctionnent avec des données fictives tant qu'aucun backend n'est connecté. Les comptes de démonstration et leur code OTP sont décrits dans `CLAUDE.md`, section G.9.
+Les applications fonctionnent avec des données fictives tant qu'aucun backend n'est connecté. Comptes de démonstration (code OTP `1234`) :
+
+| Profil | Identifiant |
+| --- | --- |
+| Client Kinshasa | +243 81 000 0001 |
+| Client Bukavu | +243 81 000 0003 |
+| Coursier Kinshasa | +243 81 000 0002 |
+| Restaurant Kinshasa | +243 81 000 0101 |
+| Administration | `superadmin@demo.kabi`, `operations@demo.kabi`, `kyc@demo.kabi`, `finance@demo.kabi`, `support@demo.kabi` |
+
+Les identifiants ne s'affichent qu'en mode démonstration. Un numéro mobile money finissant par `0000` simule un refus de l'opérateur.
 
 ## Branches
 
 - `develop` : développement courant
 - `main` : versions stables
 
-Les conventions de travail complètes sont dans `CLAUDE.md`.
+Les décisions et points ouverts sont suivis dans `docs/decisions.md`, les hypothèses d'API dans `docs/api-hypotheses.md`.

@@ -10,7 +10,7 @@ Registre des décisions produit et techniques. Une décision validée ne change 
 | 2026-12-04 | Données | Données fictives dans les deux applications pour la phase actuelle. |
 | 2026-12-04 | Branches | `develop` pour le développement courant, `main` pour les versions stables. |
 | 2026-12-04 | Dépôt | Un seul dépôt contenant les deux applications. |
-| 2026-12-05 | Indépendance | Aucun paquet partagé. Le mobile et le web sont codés de manière indépendante, chacun avec son domaine, sa couche de données et ses dépendances. La cohérence entre les deux suit la référence de `CLAUDE.md` (section D.5). |
+| 2026-12-05 | Indépendance | Aucun paquet partagé. Le mobile et le web sont codés de manière indépendante, chacun avec son domaine, sa couche de données et ses dépendances. Les types, statuts, libellés, validations et règles simulées restent identiques entre les deux, et toute modification est reportée dans l'autre application dans le même lot de travail. |
 | 2026-12-04 | Version mobile | L'archive reçue est la dernière version. Les fonctionnalités de la roadmap absentes ou inachevées sont à développer. |
 | 2026-12-04 | Partenaires | Toutes les catégories. Coursiers indépendants et agents. Motos et tricycles sous les conditions des taxis. |
 | 2026-12-04 | Panier | Panier multi-vendeurs dans la phase actuelle. |
