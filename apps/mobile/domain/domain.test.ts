@@ -1,5 +1,8 @@
 import {
   acceptanceTextFor,
+  termsNeedAcceptance,
+  type TermsAcceptance,
+  type TermsVersion,
   ACTIVITIES,
   can,
   canTransition,
@@ -93,5 +96,19 @@ describe('villes et activités', () => {
     expect(text.replace('Restaurant ou traiteur', '[activité sélectionnée]')).toBe(
       TERMS_ACCEPTANCE.checkbox,
     );
+  });
+});
+
+describe('termsNeedAcceptance', () => {
+  const versions = [
+    { id: 'terms_common', publishedAt: '2026-12-05T10:00:00.000Z' },
+  ] as TermsVersion[];
+  const accepted = (acceptedAt: string) =>
+    [{ id: 'tac_1', acceptedAt, termsVersionIds: ['terms_common'] }] as TermsAcceptance[];
+
+  it('demande une nouvelle acceptation après une publication', () => {
+    expect(termsNeedAcceptance(accepted('2026-12-01T10:00:00.000Z'), versions)).toBe(true);
+    expect(termsNeedAcceptance(accepted('2026-12-06T10:00:00.000Z'), versions)).toBe(false);
+    expect(termsNeedAcceptance([], versions)).toBe(true);
   });
 });

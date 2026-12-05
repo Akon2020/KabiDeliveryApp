@@ -5,6 +5,7 @@ import { BookingRequests } from '@/components/partner/BookingRequests';
 import { DeliveryRequests } from '@/components/partner/DeliveryRequests';
 import { RideRequests } from '@/components/partner/RideRequests';
 import { ShopRequests } from '@/components/partner/ShopRequests';
+import { TermsBanner } from '@/components/partner/TermsBanner';
 import { Async, Card, Hero, IconButton, Screen, styles, T, Toggle } from '@/components/ui';
 import { formatMoney, PARTNER_STATUS } from '@/domain';
 import { go, useAction, useData, useUser } from '@/lib/app';
@@ -56,6 +57,7 @@ export default function RequestsScreen() {
         {({ partner: p }) =>
           approved ? (
             <>
+              <TermsBanner />
               <Card style={{ backgroundColor: theme.primary, gap: 14 }}>
                 <View style={[styles.row, { gap: 12 }]}>
                   <View style={{ flex: 1 }}>

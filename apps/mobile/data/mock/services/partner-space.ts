@@ -1,4 +1,11 @@
-import { ACTIVITIES, type KycDocument, type Order, type Partner, type Ride } from '@/domain';
+import {
+  ACTIVITIES,
+  type KycDocument,
+  type Order,
+  type Partner,
+  type Ride,
+  type TermsAcceptance,
+} from '@/domain';
 import type { PartnerFile, PartnerSpaceService, SalesPoint } from '../../contracts';
 import { AppError, conflict, notFound } from '../../errors';
 import type { MockDb } from '../db';
@@ -279,5 +286,24 @@ export function createMockPartnerSpaceService(rt: MockRuntime): PartnerSpaceServ
           (t) => t.isCurrent && (t.scope === 'common' || t.id === `terms_${section}`),
         );
     },
+
+    acceptTerms: (channel) =>
+      write((db, partner) => {
+        const activity = partner.activities[0]?.type;
+        if (!activity) throw conflict("Aucune activité n'est inscrite sur ce compte.");
+        const section = ACTIVITIES[activity].termsSection;
+        const acceptance: TermsAcceptance = {
+          id: newId('tac', rt),
+          partnerId: partner.id,
+          activityType: activity,
+          termsVersionIds: db.termsVersions
+            .filter((t) => t.isCurrent && (t.scope === 'common' || t.id === `terms_${section}`))
+            .map((t) => t.id),
+          acceptedAt: nowIso(rt),
+          channel,
+        };
+        db.termsAcceptances.push(acceptance);
+        return acceptance;
+      }),
   };
 }

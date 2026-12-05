@@ -210,6 +210,8 @@ export interface PartnerSpaceService {
   stats(days: number): Promise<PartnerStats>;
   statement(month: string): Promise<PartnerStatement>;
   listTerms(activity: PartnerActivityType): Promise<TermsVersion[]>;
+  /** Nouvelle acceptation des conditions en vigueur, après une publication par l'administration. */
+  acceptTerms(channel: 'mobile' | 'web'): Promise<TermsAcceptance>;
 }
 
 /* Administration */

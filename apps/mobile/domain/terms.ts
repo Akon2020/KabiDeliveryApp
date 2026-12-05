@@ -8,7 +8,7 @@
  *
  * Fichier généré depuis le PDF "KABI conditions and terms of utilization for partners".
  */
-import type { PartnerActivityType } from './types';
+import type { PartnerActivityType, TermsAcceptance, TermsVersion } from './types';
 
 export const TERMS_DOCUMENT = {
   title: 'Conditions de partenariat en ligne',
@@ -151,4 +151,20 @@ export function termsSectionFor(activity: PartnerActivityType): TermsServiceSect
   };
   const key = map[activity];
   return key ? (TERMS_SERVICE_SECTIONS[key] ?? null) : null;
+}
+
+/**
+ * Vrai si une version des conditions a été publiée après la dernière acceptation du partenaire :
+ * un bandeau lui demande alors de relire et d'accepter la nouvelle version (guide du projet, section B.6).
+ */
+export function termsNeedAcceptance(
+  acceptances: readonly TermsAcceptance[],
+  versions: readonly TermsVersion[],
+): boolean {
+  const last = acceptances
+    .map((a) => a.acceptedAt)
+    .sort()
+    .pop();
+  if (!last) return versions.length > 0;
+  return versions.some((v) => v.publishedAt > last);
 }

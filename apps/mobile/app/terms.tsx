@@ -1,20 +1,45 @@
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { TermsText } from '@/components/TermsText';
-import { Card, Chips, Notice, Screen, Section } from '@/components/ui';
+import { Button, Card, Checkbox, Chips, Notice, Screen, Section } from '@/components/ui';
 import {
+  acceptanceTextFor,
+  ACTIVITIES,
   TERMS_COMMON,
   TERMS_COMMON_TITLE,
   TERMS_DOCUMENT,
   TERMS_INTRO,
   TERMS_SERVICE_SECTIONS,
+  termsNeedAcceptance,
   termsSectionFor,
   type PartnerActivityType,
 } from '@/domain';
+import { back, useAction, useData } from '@/lib/app';
+import { usePartner } from '@/lib/partner';
 
 export default function TermsScreen() {
-  const { activity } = useLocalSearchParams<{ activity?: PartnerActivityType }>();
+  const { activity, accept } = useLocalSearchParams<{
+    activity?: PartnerActivityType;
+    accept?: string;
+  }>();
   const [tab, setTab] = useState<'terms' | 'privacy'>('terms');
+  const [checked, setChecked] = useState(false);
+  const partner = usePartner();
+  const terms = useData(
+    ['terms', partner.activity],
+    (s) => s.partnerSpace.listTerms(partner.activity!),
+    accept === '1' && !!partner.activity,
+  );
+  const mustAccept =
+    accept === '1' &&
+    partner.approved &&
+    !!partner.query.data &&
+    !!terms.data &&
+    termsNeedAcceptance(partner.query.data.acceptances, terms.data);
+  const accepting = useAction((s) => s.partnerSpace.acceptTerms('mobile'), {
+    success: 'Conditions acceptées',
+    onSuccess: () => back('/'),
+  });
   const sections = activity
     ? [termsSectionFor(activity)].flatMap((s) => s ?? [])
     : Object.values(TERMS_SERVICE_SECTIONS);
@@ -56,6 +81,19 @@ export default function TermsScreen() {
           ))}
           {activity && sections.length === 0 ? (
             <Notice tone="warning">Conditions du service : À compléter.</Notice>
+          ) : null}
+          {mustAccept && partner.activity ? (
+            <Card style={{ gap: 12 }}>
+              <Checkbox checked={checked} onChange={setChecked}>
+                {acceptanceTextFor(ACTIVITIES[partner.activity].label)}
+              </Checkbox>
+              <Button
+                title="Accepter les conditions"
+                disabled={!checked}
+                loading={accepting.isPending}
+                onPress={() => accepting.mutate(undefined)}
+              />
+            </Card>
           ) : null}
         </>
       )}
