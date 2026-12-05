@@ -112,7 +112,7 @@ export default function WalletsScreen() {
               <Row
                 key={p.id}
                 title={formatMoney(p.amount)}
-                subtitle={`${PAYMENT_METHOD_LABELS[p.method]} · ${relativeDay(p.createdAt)}`}
+                subtitle={`${PAYMENT_METHOD_LABELS[p.method]}, ${relativeDay(p.createdAt)}`}
                 right={<Badge {...PAYMENT_STATUS[p.status]} />}
               />
             ))}

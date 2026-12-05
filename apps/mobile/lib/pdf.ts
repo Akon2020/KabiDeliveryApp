@@ -16,7 +16,7 @@ import { exactDate, placeOf } from './helpers';
 
 /** Champs légaux non fournis : affichés tels quels, jamais inventés. */
 export const TO_COMPLETE = '[À compléter]';
-export const LEGAL_LINE = `Kabi Delivery · Siège : ${TO_COMPLETE} · RCCM : ${TO_COMPLETE} · Id. nat. : ${TO_COMPLETE}`;
+export const LEGAL_LINE = `Kabi Delivery, Siège : ${TO_COMPLETE}, RCCM : ${TO_COMPLETE}, Id. nat. : ${TO_COMPLETE}`;
 
 export interface DocumentModel {
   title: string;
@@ -143,7 +143,7 @@ export function activityDocument(
     reference: `Du ${from} au ${to}`,
     fields: [['Opérations', String(entries.length)]],
     lines: entries.map((e) => [
-      `${exactDate(e.at)} · ${e.title}${e.detail ? ` (${e.detail})` : ''}`,
+      `${exactDate(e.at)}, ${e.title}${e.detail ? ` (${e.detail})` : ''}`,
       e.amount ? formatMoney(e.amount) : '',
     ]),
     totals: [],

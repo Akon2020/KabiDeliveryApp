@@ -45,7 +45,7 @@ function RideOffer({ ride, onSkip }: { ride: Ride; onSkip: () => void }) {
           Arrivée : {ride.destination.line}
         </T>
         <T v="small" style={white}>
-          {ride.clientName} · {PAYMENT_METHOD_LABELS[ride.paymentMethod]}
+          {ride.clientName}, {PAYMENT_METHOD_LABELS[ride.paymentMethod]}
         </T>
       </View>
       <View style={{ flexDirection: 'row', gap: 10 }}>

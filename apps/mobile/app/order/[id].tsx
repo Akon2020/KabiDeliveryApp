@@ -100,7 +100,7 @@ function Tracking({ order }: { order: Order }) {
         <View style={[styles.row, { justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }]}>
           <T v="title">{title ?? ORDER_STATUS[order.status].label}</T>
           <T v="small" color="secondary">
-            {formatMoney(order.total)} · {PAYMENT_METHOD_LABELS[order.paymentMethod]}
+            {formatMoney(order.total)}, {PAYMENT_METHOD_LABELS[order.paymentMethod]}
           </T>
         </View>
       </View>
@@ -162,7 +162,7 @@ function Finished({ order }: { order: Order }) {
           <T v="strong">{ORDER_STATUS[order.status].label}</T>
           <T v="small" color="secondary">
             {last ? `${relativeDay(last.at)}, ${timeOf(last.at)}` : ''}
-            {order.delivery?.courierName ? ` · ${order.delivery.courierName}` : ''}
+            {order.delivery?.courierName ? `, ${order.delivery.courierName}` : ''}
           </T>
         </View>
         <IconTile icon={delivered ? Check : X} tone={delivered ? 'brand' : 'neutral'} />

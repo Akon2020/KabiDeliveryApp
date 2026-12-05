@@ -37,7 +37,7 @@ export default function DriveScreen() {
           title={RIDE_STATUS[ride.status].label}
           text={
             ride.status === 'completed'
-              ? `${formatMoney(ride.fare)} · ${PAYMENT_METHOD_LABELS[ride.paymentMethod]}`
+              ? `${formatMoney(ride.fare)}, ${PAYMENT_METHOD_LABELS[ride.paymentMethod]}`
               : undefined
           }
         />

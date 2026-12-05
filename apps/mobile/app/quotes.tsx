@@ -17,7 +17,7 @@ export default function QuotesScreen() {
               <Card key={q.id} style={{ gap: 6 }}>
                 <T v="strong">{q.partnerName}</T>
                 <T v="small" color="secondary">
-                  {q.description} · {relativeDay(q.createdAt)}
+                  {q.description}, {relativeDay(q.createdAt)}
                 </T>
                 <Badge
                   tone={q.answer ? 'success' : 'warning'}

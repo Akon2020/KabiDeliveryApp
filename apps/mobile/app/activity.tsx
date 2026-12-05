@@ -68,7 +68,7 @@ export default function ActivityScreen() {
                       <View style={{ flex: 1 }}>
                         <T v="medium">{e.title}</T>
                         <T v="small" color="secondary">
-                          {clockOf(e.at)} · {e.detail}
+                          {clockOf(e.at)}, {e.detail}
                         </T>
                         {e.amount ? <T v="small">{formatMoney(e.amount)}</T> : null}
                       </View>

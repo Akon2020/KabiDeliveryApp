@@ -49,7 +49,7 @@ export default function BusinessScreen() {
           </T>
           <T v="small" style={{ color: theme.onPrimary }}>
             {activity ? ACTIVITIES[activity].label : ''}
-            {partner ? ` · ${placeOf({ cityId: partner.cityId })}` : ''}
+            {partner ? `, ${placeOf({ cityId: partner.cityId })}` : ''}
           </T>
         </View>
         <IconButton

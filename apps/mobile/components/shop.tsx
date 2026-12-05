@@ -39,7 +39,7 @@ export function ShopCard({ shop, wide }: { shop: Storefront; wide?: boolean }) {
           {partner.data?.ratingAverage ? <Rating value={partner.data.ratingAverage} /> : null}
         </View>
         <T v="small" color="secondary" numberOfLines={1}>
-          {SECTOR_LABELS[shop.sector]} ·{' '}
+          {SECTOR_LABELS[shop.sector]},{' '}
           {placeOf({
             districtId: shop.districtId,
             cityId: shop.districtId ? undefined : shop.cityId,
@@ -60,7 +60,7 @@ export function Rating({ value, count }: { value: number; count?: number }) {
       </T>
       {count !== undefined ? (
         <T v="small" color="secondary">
-          · {count} avis
+          , {count} avis
         </T>
       ) : null}
     </View>
@@ -139,7 +139,7 @@ export function ProductRow({
         <View style={{ flex: 1, gap: 1 }}>
           <T v="strong">{product.name}</T>
           <T v="small" color="secondary" numberOfLines={2}>
-            {details.filter(Boolean).join(' · ')}
+            {details.filter(Boolean).join(', ')}
           </T>
           {product.allergens?.length ? (
             <T v="tiny" color="star">

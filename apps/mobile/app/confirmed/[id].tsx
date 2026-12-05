@@ -26,7 +26,7 @@ export default function ConfirmedScreen() {
             <Hero
               icon={Check}
               title="Commande envoyée"
-              text={`${order.paymentStatus === 'success' ? 'Paiement confirmé' : 'Paiement en espèces à la livraison'} · ${order.reference}`}
+              text={`${order.paymentStatus === 'success' ? 'Paiement confirmé' : 'Paiement en espèces à la livraison'}, ${order.reference}`}
             />
             {order.partnerOrders.length > 0 ? (
               <Card style={{ gap: 12 }}>

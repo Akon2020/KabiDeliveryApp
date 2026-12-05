@@ -40,7 +40,7 @@ function ProductCard({ product }: { product: Product }) {
         <View style={{ flex: 1 }}>
           <T v="strong">{product.name}</T>
           <T v="small" color="secondary">
-            {formatMoney(product.price)} · {product.category}
+            {formatMoney(product.price)}, {product.category}
           </T>
         </View>
         <IconButton

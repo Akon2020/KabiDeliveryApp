@@ -56,7 +56,7 @@ export default function ParcelScreen() {
       title="Envoyer un colis"
       footer={
         <Button
-          title={`Envoyer · ${formatMoney(DEMO_PRICING.parcelFee)}`}
+          title={`Envoyer, ${formatMoney(DEMO_PRICING.parcelFee)}`}
           loading={create.isPending}
           onPress={send}
         />

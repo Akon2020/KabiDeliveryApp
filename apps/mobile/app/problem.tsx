@@ -64,7 +64,7 @@ export default function ProblemScreen() {
                 <Card key={c.id} style={{ gap: 5 }}>
                   <T v="medium">{c.subject}</T>
                   <T v="small" color="secondary">
-                    {relativeDay(c.createdAt)} · {c.description}
+                    {relativeDay(c.createdAt)}, {c.description}
                   </T>
                   <Badge {...COMPLAINT_STATUS[c.status]} />
                   {c.resolution ? <T v="small">Réponse : {c.resolution}</T> : null}

@@ -83,7 +83,7 @@ export default function ShopScreen() {
               return (
                 <>
                   <T v="small" color="link" style={styles.sectionLabel}>
-                    {SECTOR_LABELS[shop.sector]} · {placeOf({ districtId: shop.districtId })}
+                    {SECTOR_LABELS[shop.sector]}, {placeOf({ districtId: shop.districtId })}
                   </T>
                   <T v="display" accessibilityRole="header">
                     {shop.name}
@@ -228,7 +228,7 @@ export default function ShopScreen() {
           >
             <View style={{ flex: 1 }}>
               <T v="medium" color="white">
-                {cartCount(items)} article{cartCount(items) > 1 ? 's' : ''} · {shops} commerce
+                {cartCount(items)} article{cartCount(items) > 1 ? 's' : ''}, {shops} commerce
                 {shops > 1 ? 's' : ''}
               </T>
               <T v="tiny" color="white">

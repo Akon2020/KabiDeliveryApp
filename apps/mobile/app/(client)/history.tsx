@@ -168,7 +168,7 @@ export default function HistoryScreen() {
                         {e.title}
                       </T>
                       <T v="small" color="secondary" numberOfLines={2}>
-                        {e.subtitle} · {timeOf(e.at)}
+                        {e.subtitle}, {timeOf(e.at)}
                       </T>
                     </View>
                     <View style={{ alignItems: 'flex-end', gap: 5 }}>

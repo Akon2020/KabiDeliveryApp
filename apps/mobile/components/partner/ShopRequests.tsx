@@ -33,7 +33,7 @@ function Request({ order, part }: { order: Order; part: PartnerOrder }) {
         <View style={{ flex: 1 }}>
           <T v="strong">{order.clientName}</T>
           <T v="small" color="secondary">
-            {order.reference} · {timeOf(order.createdAt)}
+            {order.reference}, {timeOf(order.createdAt)}
           </T>
         </View>
         <Badge {...PARTNER_ORDER_STATUS[part.status]} />

@@ -56,7 +56,7 @@ export default function PartnerFileScreen() {
               <Timeline
                 steps={partner.statusHistory.map((h, i) => ({
                   title: PARTNER_STATUS[h.status].label,
-                  detail: [exactDate(h.at), h.note].filter(Boolean).join(' · '),
+                  detail: [exactDate(h.at), h.note].filter(Boolean).join(', '),
                   state: i === partner.statusHistory.length - 1 ? 'current' : 'done',
                 }))}
               />

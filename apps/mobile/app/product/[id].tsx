@@ -53,7 +53,7 @@ export default function ProductScreen() {
             />
             <Button
               style={{ flex: 1 }}
-              title={`${inCart ? 'Mettre à jour' : 'Ajouter'} · ${formatMoney(data.product.price.amount * quantity)}`}
+              title={`${inCart ? 'Mettre à jour' : 'Ajouter'}, ${formatMoney(data.product.price.amount * quantity)}`}
               onPress={() => {
                 setQuantity(data.product, data.partner.displayName, data.partner.cityId, quantity);
                 if (note.trim()) setNote(id, note.trim());
@@ -84,7 +84,7 @@ export default function ProductScreen() {
               <View style={[styles.row, { gap: 6 }]}>
                 <Store size={14} color="#258675" />
                 <T v="small" color="link">
-                  {partner.displayName} · {placeOf({ districtId: partner.districtId })}
+                  {partner.displayName}, {placeOf({ districtId: partner.districtId })}
                 </T>
               </View>
               <View style={[styles.row, { justifyContent: 'space-between', gap: 12 }]}>

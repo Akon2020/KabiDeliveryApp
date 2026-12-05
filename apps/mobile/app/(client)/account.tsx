@@ -64,7 +64,7 @@ export default function AccountScreen() {
           </T>
           <T v="small" color="white">
             {user.phone ? formatRdcPhone(user.phone) : ''}
-            {user.cityId ? ` · ${getCity(user.cityId)?.name}` : ''}
+            {user.cityId ? `, ${getCity(user.cityId)?.name}` : ''}
           </T>
         </View>
         <IconButton
@@ -127,7 +127,7 @@ export default function AccountScreen() {
           <Row
             icon={Moon}
             title="Apparence et langue"
-            subtitle={`${theme_} · Français`}
+            subtitle={`${theme_}, Français`}
             onPress={() => go('/appearance')}
           />
           <Row icon={CircleHelp} title="Aide et support" onPress={() => go('/help')} />

@@ -123,7 +123,7 @@ export default function SearchScreen() {
                         key={shop.partnerId}
                         icon={SECTOR_ICONS[shop.sector]}
                         title={shop.name}
-                        subtitle={`${SECTOR_LABELS[shop.sector]} · ${placeOf({ districtId: shop.districtId })}`}
+                        subtitle={`${SECTOR_LABELS[shop.sector]}, ${placeOf({ districtId: shop.districtId })}`}
                         onPress={() => go(shopPath(shop))}
                       />
                     ))}

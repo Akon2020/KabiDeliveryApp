@@ -1166,7 +1166,7 @@ export function Steps({
         ))}
       </View>
       <T v="small" color="secondary">
-        Étape {current} sur {total} · {label}
+        Étape {current} sur {total}, {label}
       </T>
     </View>
   );

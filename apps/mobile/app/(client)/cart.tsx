@@ -170,7 +170,7 @@ export default function CartScreen() {
         )}
       </Async>
       <Button
-        title={`${method === 'cash' ? 'Commander' : 'Payer et commander'}${estimate.data ? ` · ${formatMoney(estimate.data.total)}` : ''}`}
+        title={`${method === 'cash' ? 'Commander' : 'Payer et commander'}${estimate.data ? `, ${formatMoney(estimate.data.total)}` : ''}`}
         disabled={!address || !estimate.data}
         loading={order.isPending}
         onPress={() => order.mutate(undefined)}

@@ -22,7 +22,7 @@ function BookingCard({ booking }: { booking: Booking }) {
       <Badge {...BOOKING_STATUS[booking.status]} />
       <T v="strong">{booking.serviceName}</T>
       <T v="small" color="secondary">
-        {booking.clientName} · {dayOf(booking.startsAt)} à {timeOf(booking.startsAt)}
+        {booking.clientName}, {dayOf(booking.startsAt)} à {timeOf(booking.startsAt)}
       </T>
       {booking.notes ? <T v="small">{booking.notes}</T> : null}
       <View style={{ flexDirection: 'row', gap: 10 }}>

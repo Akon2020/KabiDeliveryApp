@@ -47,10 +47,10 @@ export default function RideRequestScreen() {
     <MapScreen
       height={250}
       route={ready}
-      pill={ready && fare ? `${fare.distanceKm} km · ${fare.durationMinutes} min` : undefined}
+      pill={ready && fare ? `${fare.distanceKm} km, ${fare.durationMinutes} min` : undefined}
       footer={
         <Button
-          title={`Commander${ready && fare ? ` · ${formatMoney(fare.price)}` : ''}`}
+          title={`Commander${ready && fare ? `, ${formatMoney(fare.price)}` : ''}`}
           disabled={!ready || !fare}
           loading={create.isPending}
           onPress={() => create.mutate(undefined)}
