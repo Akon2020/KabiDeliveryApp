@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Jetons de marque : mêmes valeurs que domain/brand/tokens.ts (guide du projet, section H.1). */
+@theme {
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --color-navy: #00247f;
+  --color-navy-50: #eef1fa;
+  --color-navy-100: #d5dcf1;
+  --color-navy-300: #7c8fcf;
+  --color-navy-700: #001a5c;
+  --color-navy-900: #0b1b3f;
+  --color-teal: #258675;
+  --color-teal-50: #e9f4f2;
+  --color-teal-100: #c9e6e0;
+  --color-teal-700: #1e6f61;
+  --color-teal-900: #12443c;
+  --color-ink: #0b1b3f;
+  --color-muted: #5b6b85;
+  --color-line: #dee4eb;
+  --color-canvas: #f6f8fb;
+  --color-success: #16a34a;
+  --color-success-50: #dcfce7;
+  --color-success-700: #15803d;
+  --color-warning: #b45309;
+  --color-warning-50: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-50: #fee2e2;
+  --color-danger-700: #b91c1c;
+  --color-info: #2563eb;
+  --color-info-50: #dbeafe;
+  --color-info-700: #1d4ed8;
+}
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-muted: #edf1f5;
+  --text: #0b1b3f;
+  --text-secondary: #5b6b85;
+  --border: #dee4eb;
+  --primary: #00247f;
+  --primary-hover: #001a5c;
+  --link: #1e6f61;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #07102b;
+  --surface: #0f1b3d;
+  --surface-muted: #17254d;
+  --text: #f1f4fb;
+  --text-secondary: #a7b3cc;
+  --border: #24326a;
+  --primary: #3b5bdb;
+  --primary-hover: #4c6ef5;
+  --link: #6db7a9;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-link: var(--link);
+}
+
+html {
+  font-size: calc(16px * var(--text-scale, 1));
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
